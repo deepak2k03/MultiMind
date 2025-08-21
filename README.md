@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MultiMind - AI Model Comparison Platform
 
-## Getting Started
+A Next.js application that allows users to compare responses from multiple AI models simultaneously using OpenRouter. Features include a responsive UI and real-time streaming responses.
 
-First, run the development server:
+## Features
+
+- **Multi-Model Comparison**: Compare responses from GPT-5, Claude Sonnet 4, Gemini 2.5 Pro, and DeepSeek R1
+- **Real-time Streaming**: View responses as they're generated in real-time
+- **Responsive Design**: Works on all device sizes
+- **Best Response Selection**: Mark and track the best AI response
+- **Copy Functionality**: Copy any AI response to clipboard
+- **API Key Management**: Securely store your OpenRouter API key in localStorage
+
+## Tech Stack
+
+- **Frontend**: Next.js 15, React 19, TypeScript
+- **Styling**: Tailwind CSS 4
+- **AI Integration**: OpenRouter API
+- **State Management**: React Hooks
+
+## Prerequisites
+
+- Node.js 18+ 
+- OpenRouter API key
+
+## Setup Instructions
+
+### 1. Clone and Install Dependencies
+
+```bash
+git clone <your-repo-url>
+cd multimind
+npm install
+```
+
+### 2. Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```env
+# OpenRouter API Key (optional - can also be entered in the UI)
+OPENROUTER_API_KEY=your_openrouter_api_key
+```
+
+### 3. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Configure API Key**: Enter your OpenRouter API key in the header (or set it in environment variables)
+2. **Select Models**: Choose which AI models to compare (1-4 models)
+3. **Send Prompts**: Type your question and send to all selected models
+4. **Compare Responses**: View responses side-by-side in real-time
+5. **Mark Best**: Select the best response for reference
+6. **Copy Responses**: Copy any AI response to clipboard
 
-## Learn More
+## API Endpoints
 
-To learn more about Next.js, take a look at the following resources:
+- `POST /api/chat`: Proxy requests to OpenRouter API
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/                    # Next.js app router pages
+│   ├── api/              # API routes
+│   └── layout.tsx        # Root layout
+├── components/            # React components
+│   └── ComparePlayground.tsx  # Main comparison interface
+└── lib/                   # Utility libraries
+    └── models.ts         # AI model definitions
+```
 
-## Deploy on Vercel
+## Troubleshooting
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Common Issues
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **"Missing OPENROUTER_API_KEY"**: Ensure your API key is correctly set in the UI or `.env.local`
+2. **Authentication errors**: Check your OpenRouter API key is valid
+3. **Model access errors**: Ensure you have sufficient credits for the models you want to use
+
+### OpenRouter Setup
+
+1. Get your API key from [OpenRouter](https://openrouter.ai)
+2. For GPT-5 access, add your OpenAI API key in OpenRouter integrations
+3. Ensure you have sufficient credits for the models you want to use
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
